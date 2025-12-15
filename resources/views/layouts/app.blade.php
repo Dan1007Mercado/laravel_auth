@@ -1,46 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>@yield('title', 'Blog Manager')</title>
-  <style>
-    body { font-family: 'Segoe UI', Arial, sans-serif; background: #fafafa; margin: 0; padding: 0; color: #222; }
-    .header { display: flex; justify-content: flex-end; padding: 24px 40px 0; }
-    nav { display: flex; gap: 24px; }
-    nav a { text-decoration: none; color: #222; font-weight: 500; font-size: 1.05em; }
-    nav a.active { color: #e91e63; border-bottom: 2px solid #e91e63; }
-
-    .container { max-width: 900px; margin: 32px auto 60px; padding: 0 40px; }
-    h1 { color: #e91e63; margin: 20px 0; }
-
-    form { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 40px; }
-    .form-group { margin-bottom: 14px; }
-    label { font-weight: bold; display: block; margin-bottom: 6px; }
-    input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
-    textarea { resize: vertical; min-height: 120px; }
-    button { background: #e91e63; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; }
-
-    .error { background: #ffe6e6; color: #b00020; padding: 10px; border-radius: 8px; margin-bottom: 16px; }
-
-    .post { background: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 20px; }
-    .post h2 { margin: 0 0 6px; }
-    .post img { max-width: 100%; border-radius: 8px; margin-top: 10px; }
-    .meta { color: #666; font-size: 0.9em; margin-bottom: 10px; }
-    .actions a { margin-right: 12px; text-decoration: none; color: #e91e63; font-weight: bold; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@yield('title', 'Laravel Form')</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            margin-top: 40px;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-label {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        .btn-primary {
+            background-color: #4a6cf7;
+            border-color: #4a6cf7;
+            padding: 10px 20px;
+        }
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 5px;
+        }
+    </style>
 </head>
 <body>
-  <div class="header">
-    <nav>
-      <a href="{{ route('posts.index') }}" class="active">Home</a>
-      <a href="#">About</a>
-      <a href="#">Portfolio</a>
-      <a href="#">Contact</a>
-    </nav>
-  </div>
+    <div class="container">
+        <div class="text-center mb-4">
+            <h2 class="text-primary">Laravel Form Demo</h2>
+            <p class="text-muted">Simple registration form with validation</p>
+        </div>
+        
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show">
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
 
-  <div class="container">
-    @yield('content')
-  </div>
+        @yield('content')
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        setTimeout(() => {
+            document.querySelectorAll('.alert').forEach(alert => {
+                alert.style.display = 'none';
+            });
+        }, 5000);
+    </script>
 </body>
 </html>

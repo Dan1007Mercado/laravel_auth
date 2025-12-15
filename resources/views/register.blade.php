@@ -1,78 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Register</title>
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: sans-serif;
-            background-color: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
+@extends('layouts.app')
 
-        .form-container {
-            width: 400px;
-            padding: 30px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-
-        h1 {
-            color: #e91e63;
-            margin-bottom: 20px;
-        }
-
-        label {
-            display: block;
-            text-align: left;
-            margin: 10px 0 5px;
-            font-weight: bold;
-        }
-
-        input {
-            width: 100%;
-            padding: 10px;
-            margin-bottom: 15px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-
-        .btn {
-            background-color: #e91e63;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            width: 100%;
-            border-radius: 4px;
-            cursor: pointer;
-            font-weight: bold;
-        }
-
-        .btn:hover {
-            background-color: #d81b60;
-        }
-
-        .error-list {
-            color: red;
-            text-align: left;
-            margin-bottom: 15px;
-        }
-    </style>
-</head>
-<body>
-    <div class="form-container">
-        <h1>Register</h1>
-
+@section('title', 'Register')
+@section('content')
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title mb-4">Registration Form</h4>
+        
         @if ($errors->any())
-            <div class="error-list">
-                <ul>
+            <div class="alert alert-danger">
+                <ul class="mb-0">
                     @foreach ($errors->all() as $error)
                         <li>{{ $error }}</li>
                     @endforeach
@@ -83,17 +19,90 @@
         <form method="POST" action="{{ route('register.submit') }}">
             @csrf
 
-            <label for="name">Name</label>
-            <input type="text" name="name" id="name" value="{{ old('name') }}" required>
+            <div class="mb-3">
+                <label for="name" class="form-label">Full Name *</label>
+                <input type="text" 
+                       class="form-control @error('name') is-invalid @enderror" 
+                       id="name" 
+                       name="name" 
+                       value="{{ old('name') }}"
+                       placeholder="Enter your full name">
+                @error('name')
+                    <div class="error-message">{{ $message }}</div>
+                @enderror
+            </div>
 
-            <label for="email">Email</label>
-            <input type="email" name="email" id="email" value="{{ old('email') }}" required>
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address *</label>
+                <input type="email" 
+                       class="form-control @error('email') is-invalid @enderror" 
+                       id="email" 
+                       name="email" 
+                       value="{{ old('email') }}"
+                       placeholder="Enter your email">
+                @error('email')
+                    <div class="error-message">{{ $message }}</div>
+                @enderror
+            </div>
 
-            <label for="password">Password</label>
-            <input type="password" name="password" id="password" required>
+            <div class="mb-3">
+                <label for="password" class="form-label">Password *</label>
+                <input type="password" 
+                       class="form-control @error('password') is-invalid @enderror" 
+                       id="password" 
+                       name="password"
+                       placeholder="Enter password (min 6 characters)">
+                @error('password')
+                    <div class="error-message">{{ $message }}</div>
+                @enderror
+            </div>
 
-            <button type="submit" class="btn">Register</button>
+            <div class="mb-3">
+                <label for="password_confirmation" class="form-label">Confirm Password *</label>
+                <input type="password" 
+                       class="form-control" 
+                       id="password_confirmation" 
+                       name="password_confirmation"
+                       placeholder="Confirm your password">
+            </div>
+
+            <div class="mb-3">
+                <label for="age" class="form-label">Age *</label>
+                <input type="number" 
+                       class="form-control @error('age') is-invalid @enderror" 
+                       id="age" 
+                       name="age" 
+                       value="{{ old('age') }}"
+                       placeholder="Enter your age (18-100)">
+                @error('age')
+                    <div class="error-message">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="mb-4">
+                <label for="bio" class="form-label">Bio (Optional)</label>
+                <textarea class="form-control @error('bio') is-invalid @enderror" 
+                          id="bio" 
+                          name="bio" 
+                          rows="3"
+                          placeholder="Tell us something about yourself">{{ old('bio') }}</textarea>
+                @error('bio')
+                    <div class="error-message">{{ $message }}</div>
+                @enderror
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-primary btn-lg">
+                    Submit Registration
+                </button>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="{{ url('/') }}" class="text-decoration-none">
+                    ← Back to Home
+                </a>
+            </div>
         </form>
     </div>
-</body>
-</html>
+</div>
+@endsection
