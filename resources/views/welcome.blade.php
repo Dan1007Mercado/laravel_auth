@@ -3,17 +3,28 @@
 @section('title', 'Home')
 @section('content')
 <div class="card">
-    <div class="card-body text-center py-5">
-        <h3 class="card-title mb-3">Welcome to Laravel Form Demo</h3>
-        <p class="card-text text-muted mb-4">
-            This is a simple demonstration of Laravel routes, controllers, and form validation.
+    <div class="logo">
+        <h1>🔐 Auth System</h1>
+        <p>Simple Authentication Demo</p>
+    </div>
+    
+    <div style="text-align: center; padding: 20px 0;">
+        <h3 style="margin-bottom: 15px; color: #333;">Welcome!</h3>
+        <p style="color: #666; margin-bottom: 25px;">
+            This is a simple authentication system built with Laravel.
+            Register a new account or login if you already have one.
         </p>
-        <div class="d-flex justify-content-center gap-3">
-            <a href="{{ route('register.form') }}" class="btn btn-primary btn-lg">
-                Go to Registration Form
+        
+        <div style="display: flex; gap: 15px; justify-content: center;">
+            <a href="{{ route('login') }}" style="text-decoration: none;">
+                <button class="btn" style="width: auto; padding: 10px 25px;">
+                    Login
+                </button>
             </a>
-            <a href="https://laravel.com/docs" target="_blank" class="btn btn-outline-primary btn-lg">
-                Laravel Docs
+            <a href="{{ route('register') }}" style="text-decoration: none;">
+                <button class="btn" style="width: auto; padding: 10px 25px; background: #6c757d;">
+                    Register
+                </button>
             </a>
         </div>
     </div>

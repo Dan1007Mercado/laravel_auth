@@ -1,15 +1,25 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\AuthController;
 
 // Home page
 Route::get('/', function () {
     return view('welcome');
 });
 
-// Show registration form
-Route::get('/register', [RegistrationController::class, 'show'])->name('register.form');
+// Registration routes
+Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
+Route::post('/register', [AuthController::class, 'register']);
 
-// Handle form submission
-Route::post('/register', [RegistrationController::class, 'submit'])->name('register.submit');
+// Login routes
+Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+
+// Logout route
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Protected dashboard route
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware('auth')->name('dashboard');
